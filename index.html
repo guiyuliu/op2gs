@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/css/index.css">
   <script src="static/js/op2gs_viewer.js" defer></script>
+  <script src="static/js/wipe.js" defer></script>
 </head>
 <body>
   <section class="hero publication-hero">
@@ -55,6 +56,17 @@
         <img src="static/gifs/scannetpp_21d970d8de_sigma.gif" alt="ScanNet++ classroom: RGB rendering, instance opacity of every Gaussian, and OP2GS instances along the capture path.">
       </div>
       <p class="teaser-caption">Two ScanNet++ scenes along the capture path. Each Gaussian keeps its appearance opacity σ for the image and learns a separate instance opacity σ* (middle, rendered with the geometry of the image). Large surfaces get σ* close to 1, while object boundaries and thin structures get low σ*, so they do not leak into the instance masks (right).</p>
+    </div>
+  </section>
+
+  <section class="section extract-section">
+    <div class="container is-max-desktop">
+      <div class="extract-head" aria-hidden="true">
+        <span>Single opacity σ <b>17.0 dB</b></span>
+        <span class="is-ours">Instance opacity σ* <b>22.0 dB</b></span>
+      </div>
+      <img class="extract-gif" src="static/gifs/extract_replica_room0.gif" alt="An object from Replica room_0 extracted on a black background, orbiting: with the single opacity it carries a bright halo of boundary Gaussians and floaters; with the instance opacity σ* the halo is gone.">
+      <p class="teaser-caption">Extracting one object of Replica room_0. With the single opacity σ, the object's mask also takes the boundary Gaussians and floaters that the image needs, which show up as a halo. The instance opacity σ* leaves them out while σ and the image stay unchanged. PSNR of the extracted object on the test views.</p>
     </div>
   </section>
 
@@ -136,6 +148,38 @@
       <div class="gif-row">
         <figure class="gif" style="--ar: 1"><img src="static/gifs/ov_scannetpp_7b6477cb95.gif" alt="Text queries monitor, table, keyboard and trash can on a ScanNet++ office; the selected points turn red." loading="lazy"><figcaption>ScanNet++, 7b6477cb95</figcaption></figure>
         <figure class="gif" style="--ar: 1"><img src="static/gifs/ov_scannetpp_09c1414f1b.gif" alt="Text queries suitcase, plant, tv and blanket on a ScanNet++ living room; the selected points turn red." loading="lazy"><figcaption>ScanNet++, 09c1414f1b</figcaption></figure>
+      </div>
+
+      <h3 class="subhead">Removing an object</h3>
+      <p class="sub-lead">Deleting the green apple on LERF figurines. Left of the divider: only the Gaussians each method selects for the apple. Right: the scene after these Gaussians are deleted. Gaussian Grouping selects floaters far from the object and leaves part of it; OpenSplat3D leaves a ghost of the object; OP2GS removes the object almost completely. Drag the handle to compare.</p>
+      <div class="wipe-row is-three" data-wipe-group>
+        <figure class="wipe-card" data-wipe>
+          <div class="wipe-stage">
+            <video class="wipe-under" src="static/videos/removal/apple_gg_rem.mp4" muted loop playsinline preload="metadata" aria-label="Gaussian Grouping: scene after the selected Gaussians are removed"></video>
+            <video class="wipe-over" src="static/videos/removal/apple_gg_seg.mp4" muted loop playsinline preload="metadata" aria-label="Gaussian Grouping: only the selected Gaussians"></video>
+            <span class="wipe-tag is-left">Selected</span><span class="wipe-tag is-right">Removed</span>
+            <button type="button" class="wipe-handle" role="slider" aria-label="Drag to compare selected and removed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
+          </div>
+          <figcaption><span>Gaussian Grouping</span><span class="wipe-label">baseline</span></figcaption>
+        </figure>
+        <figure class="wipe-card" data-wipe>
+          <div class="wipe-stage">
+            <video class="wipe-under" src="static/videos/removal/apple_os3d_rem.mp4" muted loop playsinline preload="metadata" aria-label="OpenSplat3D: scene after the selected Gaussians are removed"></video>
+            <video class="wipe-over" src="static/videos/removal/apple_os3d_seg.mp4" muted loop playsinline preload="metadata" aria-label="OpenSplat3D: only the selected Gaussians"></video>
+            <span class="wipe-tag is-left">Selected</span><span class="wipe-tag is-right">Removed</span>
+            <button type="button" class="wipe-handle" role="slider" aria-label="Drag to compare selected and removed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
+          </div>
+          <figcaption><span>OpenSplat3D</span><span class="wipe-label">baseline</span></figcaption>
+        </figure>
+        <figure class="wipe-card is-ours" data-wipe>
+          <div class="wipe-stage">
+            <video class="wipe-under" src="static/videos/removal/apple_ours_rem.mp4" muted loop playsinline preload="metadata" aria-label="OP2GS: scene after the selected Gaussians are removed"></video>
+            <video class="wipe-over" src="static/videos/removal/apple_ours_seg.mp4" muted loop playsinline preload="metadata" aria-label="OP2GS: only the selected Gaussians"></video>
+            <span class="wipe-tag is-left">Selected</span><span class="wipe-tag is-right">Removed</span>
+            <button type="button" class="wipe-handle" role="slider" aria-label="Drag to compare selected and removed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
+          </div>
+          <figcaption><span>OP2GS</span><span class="wipe-label">ours</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
