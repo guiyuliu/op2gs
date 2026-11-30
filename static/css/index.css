@@ -268,3 +268,17 @@ pre {
   .control-plain { margin-left: 0; }
   .viewer-hint { display: none; }
 }
+
+/* removal comparison, same layout as the supplementary video: title above, no card frame, plain tags, orange divider */
+.wipe-row.is-three { gap: 1.5rem; }
+.wipe-row.is-three .wipe-card { display: flex; flex-direction: column; border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.wipe-row.is-three .wipe-card figcaption { order: -1; justify-content: center; padding: 0 0 0.45rem; font: 700 1.05rem "Google Sans", "Noto Sans", Arial, sans-serif; color: inherit; }
+.wipe-row.is-three { --wipe-orange: #C4702A; }
+.wipe-row.is-three .wipe-card.is-ours figcaption { color: var(--wipe-orange); }
+.wipe-row.is-three .wipe-label { display: none; }
+.wipe-row.is-three .wipe-stage { background: #eee; }
+.wipe-row.is-three .wipe-tag { top: 0.5rem; padding: 0; border-radius: 0; background: none; font: 600 0.72rem "Google Sans", "Noto Sans", Arial, sans-serif; }
+.wipe-row.is-three .wipe-tag.is-left { color: #1E2227; }
+.wipe-row.is-three .wipe-tag.is-right { color: #fff; text-shadow: 0 0 3px rgba(0, 0, 0, 0.25); }
+.wipe-row.is-three .wipe-handle::before { left: -1.5px; width: 3px; background: var(--wipe-orange); }
+.wipe-row.is-three .wipe-handle::after { left: -9px; width: 18px; height: 18px; margin-top: -9px; box-shadow: none; background: var(--wipe-orange); }
