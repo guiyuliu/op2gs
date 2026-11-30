@@ -61,11 +61,18 @@
 
   <section class="section extract-section">
     <div class="container is-max-desktop">
-      <div class="extract-head" aria-hidden="true">
-        <span>Single opacity σ <b>17.0 dB</b></span>
-        <span class="is-ours">Instance opacity σ* <b>22.0 dB</b></span>
+      <div class="extract-row">
+        <figure class="extract-panel">
+          <figcaption>single opacity</figcaption>
+          <img src="static/gifs/extract_replica_room0_single.gif" alt="An object from Replica room_0 extracted with the single opacity: it carries a bright halo of boundary Gaussians and floaters.">
+          <span class="extract-badge is-single">SINGLE OPACITY&nbsp;&nbsp;17.0 dB</span>
+        </figure>
+        <figure class="extract-panel is-ours">
+          <figcaption>instance opacity σ*</figcaption>
+          <img src="static/gifs/extract_replica_room0_dual.gif" alt="The same object extracted with the instance opacity σ*: the halo is gone.">
+          <span class="extract-badge is-ours">+ σ*&nbsp;&nbsp;22.0 dB</span>
+        </figure>
       </div>
-      <img class="extract-gif" src="static/gifs/extract_replica_room0.gif" alt="An object from Replica room_0 extracted on a black background, orbiting: with the single opacity it carries a bright halo of boundary Gaussians and floaters; with the instance opacity σ* the halo is gone.">
       <p class="teaser-caption">Extracting one object of Replica room_0. With the single opacity σ, the object's mask also takes the boundary Gaussians and floaters that the image needs, which show up as a halo. The instance opacity σ* leaves them out while σ and the image stay unchanged. PSNR of the extracted object on the test views.</p>
     </div>
   </section>
